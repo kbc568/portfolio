@@ -1,0 +1,10 @@
+.links {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+.links a {
+  color: var(--primary-text);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}

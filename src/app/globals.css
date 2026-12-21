@@ -1,28 +1,69 @@
+/* 색은 이 변수만 쓴다. data-theme은 lib/theme.ts가 <html>에 붙인다 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted: #666666;
-  --line: #e5e5e5;
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f5f8;
+  --text: #1b2230;
+  --text-sub: #5b6474;
+  --line: #e1e5eb;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-text: #1d4ed8;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11141a;
+  --surface: #191d25;
+  --surface-2: #232934;
+  --text: #e8ebf0;
+  --text-sub: #a3acba;
+  --line: #303743;
+  --primary-text: #93b8ff;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
-
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: system-ui, "Malgun Gothic", sans-serif;
-  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-
 a {
   color: inherit;
 }
-
 img {
   display: block;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+main.container {
+  padding-bottom: 96px;
+}
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
