@@ -1,116 +1,70 @@
-.table {
-  margin-top: 20px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  overflow: hidden;
-}
-.head,
-.row {
+.stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 2px solid var(--text);
 }
-.head {
-  background: var(--surface-2);
+.stage + .stage {
+  margin-top: 64px;
+}
+/* 목록을 내리는 동안 단계 설명이 왼쪽에 남는다 */
+.intro {
+  position: sticky;
+  top: 88px;
+  align-self: start;
   color: var(--text-sub);
-  font-size: 13px;
-}
-.years {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-}
-.years span {
-  padding: 8px 0 8px 8px;
-}
-.item {
-  border-top: 1px solid var(--line);
-}
-.row {
-  list-style: none;
-  cursor: pointer;
-}
-.row::-webkit-details-marker {
-  display: none;
-}
-.row:hover,
-.item[open] > .row {
-  background: var(--surface-2);
-}
-.row > span:first-child {
-  padding: 12px 16px 12px 20px;
-}
-.row strong {
-  font-weight: 600;
-  line-height: 1.45;
-}
-.meta {
-  display: block;
-  color: var(--text-sub);
-  font-size: 13px;
-}
-/* 6년 = 72칸, 한 칸이 한 달. 배경 줄은 1년마다 */
-.track {
-  display: grid;
-  grid-template-columns: repeat(72, 1fr);
-  align-items: center;
-  background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 /
-    calc(100% / 6) 100%;
-}
-.bar {
-  height: 10px;
-  border-radius: 5px;
-  background: var(--primary);
-}
-.detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-}
-.text {
-  padding: 16px 20px 24px;
-}
-.text ul {
-  margin-top: 8px;
-  padding-left: 18px;
-}
-.text li {
-  margin-top: 4px;
+  font-size: 15px;
   word-break: keep-all;
 }
-.stack {
-  margin-top: 12px;
+.intro h3 {
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.years {
+  margin: 2px 0 10px;
+}
+.list {
+  list-style: none;
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+}
+.item + .item {
+  margin-top: 36px;
+}
+.item h4 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.meta {
+  margin: 2px 0 8px;
   color: var(--text-sub);
   font-size: 14px;
 }
-.image {
-  width: calc(100% - 20px);
-  height: auto;
-  max-height: 260px;
-  margin: 16px 20px 24px 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  object-fit: cover;
-  object-position: top;
+.point {
+  margin-top: 4px;
+  font-size: 15px;
+  word-break: keep-all;
 }
 
 @media (max-width: 860px) {
-  .head {
-    display: none;
-  }
-  .item:first-of-type {
-    border-top: 0;
-  }
-  .row {
+  .stage {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
-  .track {
-    height: 18px;
-    margin: 0 20px 10px;
+  .intro {
+    position: static;
   }
-  .detail {
-    grid-template-columns: 1fr;
-  }
-  .image {
-    width: calc(100% - 40px);
-    margin: 0 20px 24px;
+}
+@media (max-width: 640px) {
+  .item {
+    flex-direction: column;
+    gap: 14px;
   }
 }

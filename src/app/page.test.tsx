@@ -41,9 +41,9 @@ describe("허브", () => {
   it("앱형은 앱 프로젝트를 먼저 보여 주고, 전체 경력은 기본형과 같다", () => {
     render(<AppHome />);
     expect(featuredTitles()[0]).toContain("씽씽타이머");
-    expect(within(section("전체 경력")).getAllByRole("group")).toHaveLength(
-      projects.length,
-    );
+    expect(
+      within(section("전체 경력")).getAllByRole("heading", { level: 4 }),
+    ).toHaveLength(projects.length);
   });
 
   it("모든 버전의 대표 프로젝트는 실제로 있고, 문제·해결·결과가 있다", () => {

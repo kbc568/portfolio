@@ -1,60 +1,38 @@
-import Image from "next/image";
-import type { Project } from "@/data/projects";
-import { formatPeriod, toGridColumn, YEARS } from "@/lib/period";
+import { stages, type Project } from "@/data/projects";
+import { formatPeriod } from "@/lib/period";
 import { ProjectLinks } from "./ProjectLinks";
+import { Shots } from "./Shots";
 import styles from "./History.module.css";
 
 export function History({ projects }: { projects: Project[] }) {
-  return (
-    <div className={styles.table}>
-      <div className={styles.head} aria-hidden="true">
-        <span />
-        <div className={styles.years}>
-          {YEARS.map((y) => (
-            <span key={y}>{y}</span>
-          ))}
-        </div>
+  return stages.map((stage) => (
+    <div key={stage.id} className={styles.stage}>
+      <div className={styles.intro}>
+        <h3>{stage.title}</h3>
+        <p className={styles.years}>{stage.period}</p>
+        <p>{stage.summary}</p>
       </div>
-      {projects.map((p) => (
-        <details key={p.id} className={styles.item}>
-          <summary className={styles.row}>
-            <span>
-              <strong>{p.title}</strong>
-              <span className={styles.meta}>
-                {p.client} · {formatPeriod(p)}
-              </span>
-            </span>
-            <span className={styles.track} aria-hidden="true">
-              <span
-                className={styles.bar}
-                style={{ gridColumn: toGridColumn(p) }}
-              />
-            </span>
-          </summary>
-          <div className={p.image ? styles.detail : undefined}>
-            <div className={styles.text}>
-              <p>
-                <strong>{p.role}</strong>
-              </p>
-              <ul>
+      <ul className={styles.list}>
+        {projects
+          .filter((p) => p.stage === stage.id)
+          .map((p) => (
+            <li key={p.id} className={styles.item}>
+              <div>
+                <h4>{p.title}</h4>
+                <p className={styles.meta}>
+                  {p.client} · {formatPeriod(p)} · {p.role}
+                </p>
                 {p.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <p key={point} className={styles.point}>
+                    {point}
+                  </p>
                 ))}
-              </ul>
-              <p className={styles.stack}>{p.stack.join(" · ")}</p>
-              <ProjectLinks project={p} />
-            </div>
-            {p.image && (
-              <Image
-                className={styles.image}
-                src={p.image}
-                alt={`${p.title} 화면`}
-                sizes="(max-width: 860px) 100vw, 360px"
-              />
-            )}
-          </div>
-        </details>
-      ))}
+                <Shots project={p} size="small" />
+                <ProjectLinks project={p} />
+              </div>
+            </li>
+          ))}
+      </ul>
     </div>
-  );
+  ));
 }

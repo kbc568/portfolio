@@ -11,15 +11,6 @@
   gap: 32px;
   align-items: start;
 }
-.image {
-  width: 100%;
-  height: auto;
-  max-height: 440px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  object-fit: cover;
-  object-position: top;
-}
 .item h3 {
   font-size: 20px;
   line-height: 1.4;

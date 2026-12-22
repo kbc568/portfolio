@@ -1,23 +1,17 @@
-import Image from "next/image";
 import type { Project } from "@/data/projects";
 import { formatPeriod } from "@/lib/period";
 import { ProjectLinks } from "./ProjectLinks";
+import { Shots } from "./Shots";
 import styles from "./FeaturedProject.module.css";
 
-type Props = { project: Project; first: boolean };
-
-export function FeaturedProject({ project: p, first }: Props) {
+export function FeaturedProject({ project: p }: { project: Project }) {
   return (
-    <article className={p.image ? `${styles.item} ${styles.split}` : styles.item}>
-      {p.image && (
-        <Image
-          className={styles.image}
-          src={p.image}
-          alt={`${p.title} 화면`}
-          sizes="(max-width: 860px) 100vw, 520px"
-          preload={first}
-        />
-      )}
+    <article
+      className={
+        p.images?.length ? `${styles.item} ${styles.split}` : styles.item
+      }
+    >
+      <Shots project={p} size="large" />
       <div>
         <h3>{p.title}</h3>
         <p className={styles.meta}>
