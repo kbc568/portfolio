@@ -100,6 +100,7 @@ export const projects = [
     ],
     links: [
       { label: "사이트 보기", href: "https://office-booking-wine.vercel.app/" },
+      { label: "코드", href: "https://github.com/kbc568/office-booking" },
     ],
     story: {
       problem:

@@ -39,7 +39,7 @@ export const variants = {
     intro:
       "교육 출판사의 디지털 교과서와 학습 앱 30여 개를 JavaScript·TypeScript로 개발했습니다. 최근에는 React 홈페이지와 React Native 앱을 설계부터 맡았습니다.",
     stats: [
-      { value: "5년", label: "프론트엔드 경력" },
+      { value: "6년", label: "프론트엔드 경력" },
       { value: "30여 개", label: "교과서·학습 앱 프로젝트" },
       { value: "23페이지", label: "React 홈페이지 단독 개발" },
     ],
@@ -54,7 +54,7 @@ export const variants = {
     stats: [
       { value: "2종", label: "React Native 앱 (출시 1, 단독 1)" },
       { value: "22종", label: "네이티브 브리지 연동" },
-      { value: "5년", label: "프론트엔드 경력" },
+      { value: "6년", label: "프론트엔드 경력" },
     ],
     featured: ["timer", "hanjassing", "kids-korean"],
     skills: [app, language, web, quality, backend, graphic],
